@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Email Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>📧 Spam Email Classifier</h1>
+        <p>Enter an email/message below or choose a sample to see whether the model predicts it as Spam or Not Spam.</p>
+
+        <!-- Dropdown for Sample Messages -->
+        <div class="sample-container">
+            <label for="sample_messages">Choose a sample message:</label>
+            <select id="sample_messages" onchange="fillMessage()">
+                <option value="">-- Select a sample or type your own --</option>
+                <option value="Congratulations! You have won a £1000 cash prize. Text WIN to 88822 now to claim.">Congratulations! You have won a £1000 cash prize...</option>
+                <option value="Hey, are we still meeting at the coffee shop tomorrow at 10?">Hey, are we still meeting at the coffee shop...</option>
+                <option value="URGENT! You have been selected for a free iPhone. Click the link to claim your prize.">URGENT! You have been selected for a free iPhone...</option>
+            </select>
+        </div>
+
+        <!-- Input Form -->
+        <form method="POST" action="/">
+            <textarea id="message_box" name="message" placeholder="Example: Congratulations! You have won a cash prize..." required>{{ message }}</textarea>
+            <button type="submit">🔍 Check Message</button>
+        </form>
+
+        <!-- Prediction Result Display -->
+        {% if result %}
+            <div class="result-box {% if result | lower == 'spam' %}spam{% else %}ham{% endif %}">
+                {% if result | lower == 'spam' %}
+                    <h2>🚨 SPAM</h2>
+                    <p>The model predicts that this message is <strong>SPAM</strong>.</p>
+                {% else %}
+                    <h2>✅ NOT SPAM</h2>
+                    <p>The model predicts that this message is <strong>NOT SPAM</strong>.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- JavaScript to fill the text area when a sample is selected -->
+    <script>
+        function fillMessage() {
+            const dropdown = document.getElementById("sample_messages");
+            const textBox = document.getElementById("message_box");
+            if (dropdown.value !== "") {
+                textBox.value = dropdown.value;
+            }
+        }
+    </script>
+</body>
+</html>
